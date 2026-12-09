@@ -92,9 +92,6 @@ jobs:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: pypi
-    permissions:
-      id-token: write  # PyPI Trusted Publishing
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -102,4 +99,6 @@ jobs:
           path: dist
       - uses: astral-sh/setup-uv@v6
       - name: Publish on PyPI
-        run: uv publish --trusted-publishing always dist/*
+        run: uv publish dist/*
+        env:
+          UV_PUBLISH_TOKEN: ${{ secrets.UV_PUBLISH_TOKEN }}
